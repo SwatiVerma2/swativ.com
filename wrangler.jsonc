@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers static-assets site: serves everything in ./public
+  "name": "swativ-com",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
