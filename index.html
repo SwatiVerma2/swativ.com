@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swati Verma</title>
+<meta name="description" content="Swati Verma, backend engineer (SDE-1) at Valeo Health in Bangalore, building payment, scheduling and real-time tracking systems for healthtech with Java and Spring Boot.">
+<meta name="author" content="Swati Verma">
+<meta name="theme-color" content="#1240e0">
+<link rel="canonical" href="https://swativ.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://swativ.com/">
+<meta property="og:site_name" content="Swati Verma">
+<meta property="og:title" content="Swati Verma · Backend Engineer">
+<meta property="og:description" content="Payment, scheduling and real-time tracking systems for healthtech, built with Java and Spring Boot.">
+<meta property="og:image" content="https://swativ.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Swati Verma, Backend Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Swati Verma · Backend Engineer">
+<meta name="twitter:description" content="Payment, scheduling and real-time tracking systems for healthtech, built with Java and Spring Boot.">
+<meta name="twitter:image" content="https://swativ.com/og-image.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231240e0'/%3E%3Cpath d='M14 32h12M38 20h12M38 44h12M26 32h6v-12h6M32 32v12h6' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='14' cy='32' r='5' fill='%23a6f4c8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal site for a backend engineer, confident and exact
+   IDEA   an engineering datasheet for the systems she has built
+   PICTURE a live system diagram: apps → Spring Boot APIs → three services → their stores, a token tracing each path
+   COLOUR cobalt #1240e0 bands, white, black, pale #eef2ff zones, mint signal on cobalt; night #0a0d18
+   TYPE   Space Grotesk 600 + Inter
+   LAYOUT laptop: name left, summary + actions right, diagram full width beneath; phone: name, actions, diagram as a vertical list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e8ebf5);--mute:light-dark(#4a5068,#a3abc4);--zone:light-dark(#eef2ff,#10162b);--panel:light-dark(#ffffff,#0e1324);--line:light-dark(#d5dcf5,#243052);--acc:light-dark(#1240e0,#8aa5ff);--cob:light-dark(#1240e0,#152f9e);--mint:#a6f4c8;--node:light-dark(#0d33c2,#10267f);--gut:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:var(--acc)}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.cob{background:var(--cob);color:#fff}
+.cob a{color:#fff}
+.lede{font-size:17px;color:var(--mute);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font:600 15px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.solid{background:#fff;color:#0b1a66;border-color:#fff}
+.btn.solid:hover{background:var(--mint);border-color:var(--mint)}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:6px}
+nav{position:sticky;top:0;z-index:20;background:var(--cob);color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;padding-inline:var(--gut)}
+.logo{font:700 18px "Space Grotesk",sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;color:#fff;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;opacity:.85}
+.links a:hover,.links a.cur{opacity:1;background:rgba(255,255,255,.14)}
+.tog{flex:none;width:44px;height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.tog svg{width:20px;height:20px}
+.hero{padding-top:clamp(36px,5vw,64px)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.head h1{font-size:clamp(52px,8vw,96px);line-height:.98}
+.role{font-size:19px;margin-top:14px;opacity:.9}
+.head .lede{color:#fff;opacity:.92;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.sys{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,auto);column-gap:clamp(28px,5vw,72px);row-gap:14px;margin-top:clamp(36px,5vw,56px)}
+.sys svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sys path{fill:none;stroke:rgba(255,255,255,.32);stroke-width:1.5;transition:stroke .3s}
+.sys path.on{stroke:var(--mint);stroke-width:2.5}
+.n{position:relative;z-index:1;display:block;width:100%;text-align:left;padding:14px 16px;border-radius:12px;background:var(--node);border:1.5px solid rgba(255,255,255,.28);color:#fff;font:inherit;transition:background .3s,color .3s,border-color .3s}
+.n b{display:block;font:600 16px/1.25 "Space Grotesk",sans-serif}
+.n span{display:block;font-size:14px;opacity:.8;margin-top:3px;line-height:1.35}
+button.n{cursor:pointer}
+button.n:hover{border-color:#fff}
+.n.on{background:#fff;color:#0b1a66;border-color:#fff}
+#apps{grid-column:1;grid-row:1/4;align-self:center}
+#api{grid-column:2;grid-row:1/4;align-self:center}
+.svc{grid-column:3}
+.st{grid-column:4}
+[data-i="0"]{grid-row:1}
+[data-i="1"]{grid-row:2}
+[data-i="2"]{grid-row:3}
+.cap{margin-top:16px;font-size:14px;opacity:.85}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:28px}
+.sheet{border-top:2px solid var(--ink);margin:0}
+.sheet div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sheet dt{color:var(--mute);font-size:15px}
+.sheet dd{margin:0}
+.about p+p{margin-top:16px}
+.about p{font-size:17px;max-width:62ch}
+.job{display:grid;grid-template-columns:15em minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-top:28px;margin-top:28px;border-top:2px solid var(--ink)}
+.job h3{font-size:24px}
+.when{color:var(--mute);margin-top:6px;white-space:nowrap}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card.wide{grid-column:1/-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--acc);border:1px solid currentColor;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:3px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:16px 0 4px}
+.fig b{display:block;font:600 clamp(28px,3.6vw,40px)/1 "Space Grotesk",sans-serif;color:var(--acc);white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.card ul{margin:14px 0 0;padding-left:18px}
+.card li{margin-top:6px}
+.card li::marker{color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{font-size:14px;padding:5px 12px;border-radius:99px;background:var(--zone);border:1px solid var(--line);white-space:nowrap}
+.zone .chips span{background:var(--bg)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eks{background:var(--zone);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;font-size:14px}
+.eks .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500;text-align:center;flex:1}
+.box.a{border-color:var(--acc);color:var(--acc)}
+.arr{color:var(--mute);flex:none}
+.clus{border:1.5px dashed var(--acc);border-radius:12px;padding:12px;display:grid;gap:10px}
+.clus>small{color:var(--acc);font-weight:600;font-size:13px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.contact .lede{color:#fff;opacity:.9;margin-top:16px}
+.cl{border-top:2px solid #fff;margin:0}
+.cl div{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.cl dt{width:6.5em;opacity:.8;font-size:15px}
+.cl dd{margin:0;flex:1;overflow-wrap:anywhere;font-weight:500}
+.cl .btn{min-height:40px;padding:0 14px;font-size:14px}
+footer{font-size:14px;color:var(--mute);padding:24px var(--gut)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.rv{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.lo{transform:translateY(18px)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+@media(max-width:900px){.job{grid-template-columns:minmax(0,1fr);gap:16px}.proj,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.head,.grid2{grid-template-columns:minmax(0,1fr)}.links a{padding:10px 8px;font-size:14px}
+.sys{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:10px;padding-left:22px}
+.sys::before{content:"";position:absolute;left:6px;top:26px;bottom:26px;width:2px;background:rgba(255,255,255,.32)}
+.sys svg{display:none}
+#apps,#api,.svc,.st{grid-column:1;grid-row:auto}
+#apps{order:0}#api{order:1}.svc[data-i="0"]{order:2}.st[data-i="0"]{order:3}.svc[data-i="1"]{order:4}.st[data-i="1"]{order:5}.svc[data-i="2"]{order:6}.st[data-i="2"]{order:7}
+.n::before{content:"";position:absolute;left:-17.5px;top:50%;width:16px;height:2px;background:rgba(255,255,255,.32)}
+.n.on::before{background:var(--mint)}
+.st{margin-left:22px;width:calc(100% - 22px)}
+.st::before{left:-39.5px;width:38px}
+}
+@media(max-width:640px){
+.cards,.sk{grid-template-columns:minmax(0,1fr)}
+.n{padding:12px 14px}
+.n b{font-size:15px}
+.sheet div{grid-template-columns:minmax(0,1fr);gap:2px}
+.head h1{font-size:clamp(44px,13vw,64px)}
+.role{font-size:17px}
+.head .lede{font-size:17px}
+.logo{display:none}
+.links{margin-left:0;margin-right:auto}
+.tiers{grid-template-columns:minmax(0,1fr)}
+.card{padding:18px}
+.figs{gap:12px 28px}
+.job h3{font-size:22px}
+.cl dt{width:100%}
+}
+@media(max-width:420px){nav .wrap{gap:8px}.links{gap:2px}.links a{padding:10px 6px;font-size:13.5px}.links a[href="#about"]{display:none}.tog{width:40px;height:40px}}
+@media(max-width:340px){.links a{padding:10px 4px;font-size:13px}}
+@media(max-width:380px){.acts .btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rise{animation:none}.rv,.rv.lo{transition:none;transform:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Swati Verma</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+    <button class="tog" id="tog" type="button" aria-label="Switch to dark mode">
+      <svg id="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<header class="band cob hero" id="top">
+  <div class="wrap">
+    <div class="head">
+      <div class="rise">
+        <h1>Swati Verma</h1>
+        <p class="role">Backend engineer, SDE-1 at Valeo Health, Bangalore</p>
+      </div>
+      <div class="rise" style="animation-delay:.12s">
+        <p class="lede">I build payment, scheduling and real-time tracking systems for healthtech in Java and Spring Boot, with a focus on reliable, idempotent APIs and clean third-party integrations.</p>
+        <div class="acts">
+          <a class="btn solid rdl" href="Swati_Verma_Resume.pdf" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download resume</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="sys" id="sys" aria-label="Systems built at Valeo Health">
+      <svg id="wires" aria-hidden="true"></svg>
+      <div class="n" id="apps"><b>Patient &amp; ops apps</b><span>Mobile, web, admin console</span></div>
+      <div class="n" id="api"><b>Spring Boot APIs</b><span>JWT auth, idempotent endpoints</span></div>
+      <button class="n svc" type="button" data-i="0"><b>Refunds &amp; payments</b><span>Checkout, Tap, Tabby, Tamara</span></button>
+      <button class="n svc" type="button" data-i="1"><b>Scheduling engine</b><span>Slot holds, timezones, buffers</span></button>
+      <button class="n svc" type="button" data-i="2"><b>Nurse live tracking</b><span>Coordinates, delays, alerts</span></button>
+      <div class="n st" data-i="0"><b>Wallet ledger</b><span>Append-only, FEFO expiry</span></div>
+      <div class="n st" data-i="1"><b>Background jobs</b><span>Email &amp; WhatsApp digests</span></div>
+      <div class="n st" data-i="2"><b>FCM push</b><span>Visit lifecycle events</span></div>
+    </div>
+    <p class="cap">Systems I've built at Valeo Health. Select a service to trace its path.</p>
+  </div>
+</header>
+
+<main>
+<section class="band zone" id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="grid2">
+      <div class="about rv">
+        <p>I'm a backend engineer with over a year of experience building production Java and Spring Boot systems in healthtech: payments and refunds, digital wallets, scheduling and real-time tracking.</p>
+        <p>I care about the parts that keep money and appointments correct under failure: idempotent replay, webhook synchronisation, vendor calls kept outside database transactions, and lock ordering that avoids deadlocks. Before backend work, I trained in AWS and DevOps, and I still deploy and debug what I build.</p>
+      </div>
+      <dl class="sheet rv">
+        <div><dt>Based in</dt><dd>Bangalore, India</dd></div>
+        <div><dt>Currently</dt><dd>SDE-1, Valeo Health</dd></div>
+        <div><dt>Education</dt><dd>B.Tech, Computer Science<br>Chandigarh Group of Colleges, Mohali<br><span style="color:var(--mute)">2020 to 2024, CGPA 8.38</span></dd></div>
+        <div><dt>Certifications</dt><dd>AWS Cloud Practitioner (Amazon)<br>Docker Crash Course (Udemy)<br>Java Programming (Infosys)</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <div><h3>Valeo Health</h3><p>SDE-1</p><p class="when">Aug 2025 to present</p></div>
+      <div class="cards">
+        <article class="card wide rv">
+          <h3>Cancellations &amp; refund engine<span class="tag">Project lead</span></h3>
+          <div class="figs">
+            <div class="fig"><b>1,100+</b><span>cases handled</span></div>
+            <div class="fig"><b>AED 0.9M+</b><span>processed through the engine</span></div>
+            <div class="fig"><b>3</b><span>engineers led</span></div>
+          </div>
+          <ul>
+            <li>Architected an end-to-end cancellation and refund system that replaced a manual process.</li>
+            <li>Built the core payment framework and Checkout integration; mentored 2 developers integrating Tap, Tabby, Tamara, MamoPay and Paymob.</li>
+            <li>Kept payments reliable with idempotent replay, webhook synchronisation, wallet fallback, and vendor calls kept outside DB transactions.</li>
+            <li>Designed an append-only wallet ledger with FEFO credit expiry and strict lock ordering to prevent deadlocks.</li>
+          </ul>
+        </article>
+        <article class="card rv">
+          <h3>BookMyDoc telehealth platform</h3>
+          <div class="figs"><div class="fig"><b>11,825+</b><span>bookings supported</span></div></div>
+          <ul>
+            <li>Built an in-house scheduling engine to replace Calendly, with slot holds, multi-coach packages, buffer rules and timezone-aware booking.</li>
+            <li>Automated hold releases, feedback collection and daily availability digests over Email and WhatsApp with background jobs.</li>
+          </ul>
+        </article>
+        <article class="card rv">
+          <h3>Nurse live tracking</h3>
+          <div class="figs"><div class="fig"><b>600+</b><span>nurses tracked</span></div></div>
+          <ul>
+            <li>Engineered live-location APIs and an admin command center showing live coordinates, visit statuses, delay filters and operational alerts.</li>
+            <li>Secured the nurse app APIs with JWT, added FCM device registration, server-side pushes for visit lifecycle events and an in-app notification inbox.</li>
+          </ul>
+        </article>
+        <article class="card rv">
+          <h3>Wearables &amp; data pipelines</h3>
+          <ul>
+            <li>Integrated the Spike API to ingest biometrics, verified webhooks with HMAC, and processed record changes asynchronously through AWS SQS to upsert step, sleep and workout data.</li>
+          </ul>
+        </article>
+        <article class="card rv">
+          <h3>GenAI document extraction</h3>
+          <ul>
+            <li>Replaced AWS Textract with Gemini 2.5 Flash for more accurate Emirates ID parsing, and wrote migration scripts to backfill legacy user profiles with the extracted data.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div class="job">
+      <div><h3>Tech Mahindra</h3><p>Associate Software Engineer</p><p class="when">Sep 2024 to Aug 2025</p></div>
+      <article class="card rv">
+        <div class="figs" style="margin-top:0"><div class="fig"><b>15%</b><span>less manual deployment effort</span></div></div>
+        <ul>
+          <li>Completed AWS and DevOps training covering Docker, Kubernetes and CI/CD.</li>
+          <li>Automated deployments with Terraform and Jenkins in simulated environments.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band zone" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div class="proj" style="margin-top:28px">
+      <div class="rv">
+        <h3 style="font-size:26px">AWS-EKS AppStack</h3>
+        <div class="figs"><div class="fig"><b>30%</b><span>faster deployments</span></div></div>
+        <ul style="padding-left:18px;margin:14px 0 0">
+          <li>Deployed a 3-tier application on AWS EKS, with optimised Docker images in ECR and Kubernetes Ingress.</li>
+          <li style="margin-top:6px">Put an AWS Application Load Balancer in front to spread traffic and keep the app responsive under peak load.</li>
+        </ul>
+        <div class="chips"><span>AWS EKS</span><span>ECR</span><span>ALB</span><span>Ingress</span><span>Docker</span></div>
+        <p style="margin-top:20px"><a href="https://github.com/SwatiVerma2">More of my code on GitHub</a></p>
+      </div>
+      <figure class="eks rv" style="margin:0" aria-label="AppStack architecture">
+        <div class="row"><div class="box">Users</div><span class="arr">→</span><div class="box a">Application Load Balancer</div></div>
+        <div class="clus">
+          <small>EKS cluster, behind Kubernetes Ingress</small>
+          <div class="tiers"><div class="box">Web tier</div><div class="box">App tier</div><div class="box">Data tier</div></div>
+        </div>
+        <div class="row"><div class="box">Docker images</div><span class="arr">→</span><div class="box a">Amazon ECR</div><span class="arr">→</span><div class="box">Pods</div></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="sk" id="sk"></div>
+  </div>
+</section>
+
+<section class="band cob" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="lede">I'm happy to talk about backend roles, payment systems, scheduling, or anything you've read here. Email is the quickest way to reach me.</p>
+      <div class="acts"><a class="btn solid rdl" href="Swati_Verma_Resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download resume</a></div>
+    </div>
+    <dl class="cl">
+      <div><dt>Email</dt><dd><a href="mailto:swativerma26sv@gmail.com">swativerma26sv@gmail.com</a></dd><button class="btn" type="button" id="copy">Copy</button></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/swati-verma26">linkedin.com/in/swati-verma26</a></dd></div>
+      <div><dt>GitHub</dt><dd><a href="https://github.com/SwatiVerma2">github.com/SwatiVerma2</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Swati Verma</span><a href="#top">Back to top</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const SKILLS=[
+  ['Languages & backend',['Java','Spring Boot','REST APIs','JWT','MySQL','AWS SQS','Firebase (FCM)']],
+  ['Integrations',['Checkout','Tap','Tabby','Tamara','MamoPay','Paymob','Google Calendar API','Spike API','Gemini API']],
+  ['DevOps & cloud',['AWS','Docker','Kubernetes','Jenkins (CI/CD)','Terraform','Ansible','Linux']],
+  ['Leadership & tools',['Team leadership','Mentoring','Cross-functional collaboration','Postman','Git & GitHub','Claude','Cursor AI']]
+];
+document.getElementById('sk').innerHTML=SKILLS.map(([h,xs])=>`<div class="card rv"><h3>${h}</h3><div class="chips">${xs.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const root=document.documentElement,tog=document.getElementById('tog'),ico=document.getElementById('ico');
+const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const paint=()=>{const d=isDark();ico.innerHTML=d?SUN:MOON;tog.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+try{const s=localStorage.getItem('theme');if(s==='dark'||s==='light')root.dataset.theme=s}catch(e){}
+paint();
+tog.addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}paint()});
+const themeObs=new MutationObserver(paint);themeObs.observe(root,{attributes:true,attributeFilter:['data-theme']});
+
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2200)};
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('swativerma26sv@gmail.com');say('Email copied')}catch(e){say('Copy failed: the address is swativerma26sv@gmail.com')}});
+
+const PDF='Swati_Verma_Resume.pdf';let dl=null,blob=null;
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{dl=d;if(d)fetch(PDF).then(r=>r.ok?r.blob():null).then(b=>{blob=b}).catch(()=>{})}).catch(()=>{})}
+document.querySelectorAll('.rdl').forEach(a=>a.addEventListener('click',e=>{
+  if(!dl||!blob)return;
+  e.preventDefault();
+  dl.save({filename:PDF,data:blob}).then(()=>say('Resume saved')).catch(err=>{if(err&&err.code!=='declined')say('Download unavailable here')});
+}));
+
+const sys=document.getElementById('sys'),svg=document.getElementById('wires');
+const apps=document.getElementById('apps'),api=document.getElementById('api');
+const svc=[...sys.querySelectorAll('.svc')],st=[...sys.querySelectorAll('.st')];
+const narrow=matchMedia('(max-width:860px)');
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let paths=[],active=0,t0=0,pinned=false,raf=0;
+const box=el=>{const s=sys.getBoundingClientRect(),r=el.getBoundingClientRect();const l=r.left-s.left,t=r.top-s.top;return{l,t,r:l+r.width,cy:t+r.height/2}};
+const elbow=(x1,y1,mx,y2,x2)=>{const dy=y2-y1;if(Math.abs(dy)<2)return`M${x1} ${y1}H${x2}`;const g=Math.sign(dy),k=Math.min(10,Math.abs(dy)/2);return`M${x1} ${y1}H${mx-k}Q${mx} ${y1} ${mx} ${y1+g*k}V${y2-g*k}Q${mx} ${y2} ${mx+k} ${y2}H${x2}`};
+const route=i=>[paths[0],paths[1+i],paths[4+i]];
+const mark=()=>{
+  const on=new Set(paths.length?route(active):[]);
+  paths.forEach(p=>p.classList.toggle('on',on.has(p)));
+  [apps,api].forEach(n=>n.classList.add('on'));
+  svc.forEach((n,i)=>{n.classList.toggle('on',i===active);n.setAttribute('aria-pressed',String(i===active))});
+  st.forEach((n,i)=>n.classList.toggle('on',i===active));
+};
+const draw=()=>{
+  if(narrow.matches){svg.innerHTML='';paths=[];mark();return}
+  const A=box(apps),P=box(api),S=svc.map(box),T=st.map(box);
+  const ds=[`M${A.r} ${P.cy}H${P.l}`,...S.map(s=>elbow(P.r,P.cy,(P.r+s.l)/2,s.cy,s.l)),...S.map((s,i)=>`M${s.r} ${s.cy}H${T[i].l}`)];
+  svg.innerHTML=ds.map((d,i)=>`<path d="${d}" data-k="${i}"/>`).join('')+'<circle id="tk2" r="11" fill="#a6f4c8" opacity=".25"/><circle id="tk" r="5" fill="#a6f4c8"/>';
+  paths=[...svg.querySelectorAll('path')];
+  if(still.matches)svg.querySelectorAll('circle').forEach(c=>c.style.display='none');
+  mark();
+};
+const RUN=2600,REST=900;
+const tick=now=>{
+  if(!t0)t0=now;
+  const e=now-t0;
+  if(e>RUN+REST){t0=now;if(!pinned){active=(active+1)%3;mark()}}
+  if(paths.length){
+    const segs=route(active),L=segs.map(p=>p.getTotalLength()),tot=L.reduce((a,b)=>a+b,0);
+    let d=Math.min(e/RUN,1)*tot,k=0;while(k<segs.length-1&&d>L[k]){d-=L[k];k++}
+    const pt=segs[k].getPointAtLength(Math.min(d,L[k]));
+    const c1=svg.querySelector('#tk'),c2=svg.querySelector('#tk2');
+    if(c1){c1.setAttribute('cx',pt.x);c1.setAttribute('cy',pt.y);c2.setAttribute('cx',pt.x);c2.setAttribute('cy',pt.y);c2.setAttribute('opacity',e>RUN?0:.25)}
+  }
+  raf=requestAnimationFrame(tick);
+};
+const start=()=>{cancelAnimationFrame(raf);t0=0;if(!still.matches)raf=requestAnimationFrame(tick)};
+svc.forEach((n,i)=>n.addEventListener('click',()=>{active=i;pinned=true;mark();start()}));
+const sysObs=new ResizeObserver(draw);sysObs.observe(sys);
+still.addEventListener('change',()=>{draw();start()});
+const heroObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)start();else cancelAnimationFrame(raf)})});heroObs.observe(sys);
+mark();
+
+const rvs=[...document.querySelectorAll('.rv')];
+const rvObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('lo');rvObs.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+if(!still.matches)rvs.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('lo');rvObs.observe(el)}});
+
+const secs=['about','experience','projects','skills','contact'].map(id=>document.getElementById(id));
+const navA=[...document.querySelectorAll('.links a')];
+const navObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)navA.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>navObs.observe(s));
+}
+</script>
+</body>
+</html>
